@@ -8,6 +8,9 @@ back to /output, then ./output if /output is not writable.
 
 import os
 
+# Competition gate: the entry line must fit in 1-240 characters.
+GATE_MAX_CHARS = 240
+
 ENTRY = (
     "I mailed my father a birthday card every year for ten years, and "
     "the one that finally came back stamped 'deceased' was the first I "
@@ -16,6 +19,8 @@ ENTRY = (
 
 
 def main():
+    if len(ENTRY) > GATE_MAX_CHARS:
+        raise ValueError("entry exceeds %d characters" % GATE_MAX_CHARS)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     try:
         os.makedirs(out_dir, exist_ok=True)
